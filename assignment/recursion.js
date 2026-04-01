@@ -47,12 +47,3 @@ function forLoopForQuikSort(arr){
 
     return {left, base, right}
 };
-
-// This is to understand How the .pop() works
-// const array = [[20, 25 , 23], [26, 85, 45] ];
-// console.log(`This is the original array`)
-// console.log(array);
-
-// const newArray = array.pop();
-// console.log(`This is the new array`)
-// console.log(newArray);
