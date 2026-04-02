@@ -44,3 +44,49 @@ function findMiddle(head){
 
     return slow;
 };
+
+function hasCycle(head){
+    let slow = head;
+    let fast = head;
+
+    while(fast !== null && fast.next !== null){
+        slow = slow.nextl;
+        fast = fast.next.next;
+
+        if(slow === fast){
+            return true; // If they are equal that means the fast is circled back and hence it is a cycle
+        };
+    };
+        return false; // if the loop ended and reached at this point that means this is not a cycle
+};
+
+function removeAllDuplicates(head){
+    let counts = {}; // this will hold the counts we will match with the KeyValue which node is 
+                    // repeated and how many times it is repeated
+    let current = head;
+
+    while(current !== null){
+        if(counts[current.value] === undefined){
+            counts[current.value] = 1; // if its undefined that means that is the first count
+        }else {
+            counts[current.value]++;
+        };
+        current = current.next;
+    };
+
+    // Build new list with only unique values
+    let dummy = new Node(0);
+    let tail = dummy;
+
+    current = head;
+
+    while(current !== null){
+        if(counts[current.value] === 1){
+            tail.next = new Node(current.value);
+            tail = tail.next; // This way tail will be always the last node
+        };
+
+        current = current.next;
+    };
+    return dummy.next; // dummy was just a placeholder and this way we are returning the actual head
+};
